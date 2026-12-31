@@ -24,3 +24,7 @@ LyraFrame_MultiPart_*/
 .idea/
 .DS_Store
 Thumbs.db
+
+build/
+dist/
+*.spec

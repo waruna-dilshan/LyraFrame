@@ -1,20 +1,15 @@
-<div align="center">
-
-<img src="assets/logo.png" alt="LyraFrame Logo" width="110" />
-
 # 🎬 LyraFrame
+
+![License: MIT](https://img.shields.io/badge/License-MIT-8FD8CB.svg)
+![Python](https://img.shields.io/badge/Python-3.9%2B-2F7A72.svg)
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-1A2230.svg)
+![Built By](https://img.shields.io/badge/Lyra%20Intelligence-v1.0.0-8FD8CB.svg)
+
 ### **Next-Gen Video Steganography & Binary Vault Suite**
 
 **Hide private files inside everyday videos. Pack any file into lossless visual noise. Split massive archives into ordered video packages.**
 
 *Developed with precision by **Lyra Intelligence***
-
-[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![GUI](https://img.shields.io/badge/GUI-CustomTkinter-2F7A72?style=for-the-badge)](https://github.com/TomSchimansky/CustomTkinter)
-[![FFmpeg](https://img.shields.io/badge/Codec-Lossless%20H.264%20%2F%20FFV1-8FD8CB?style=for-the-badge&logo=ffmpeg&logoColor=111722)](https://ffmpeg.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-1A2230?style=for-the-badge)](https://github.com/)
-
-</div>
 
 ---
 
@@ -73,6 +68,53 @@ Built for larger files. Automatically slices massive archives into a neatly orga
 
 ---
 
+## 📥 Download (Windows `.exe`)
+
+No Python setup needed! Download the latest standalone executable from the [Releases](https://github.com/waruna-dilshan/LyraFrame/releases) page:
+
+1. Download **`LyraFrame.exe`** from the latest release.
+2. Ensure **FFmpeg** is installed and added to your system `PATH` (or placed in the same folder as `LyraFrame.exe`).
+3. Double-click **`LyraFrame.exe`** to launch.
+
+---
+
+## 🚀 Run from Source
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/waruna-dilshan/LyraFrame.git
+   cd LyraFrame
+   ```
+
+2. **Install required dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+   *(Or manually: `pip install customtkinter opencv-python numpy imageio-ffmpeg pillow`)*
+
+   > **Note:** `imageio-ffmpeg` automatically bundles a prebuilt FFmpeg binary—no manual FFmpeg installation or PATH configuration is needed when running from source.
+
+3. **Launch the application**
+   ```bash
+   python main.py
+   ```
+
+---
+
+## 📦 Build Standalone `.exe` (PyInstaller)
+
+To compile your own Windows executable:
+
+```bash
+pip install pyinstaller
+
+pyinstaller --noconfirm --onefile --windowed --name "LyraFrame" --icon="assets/logo.ico" --add-data "assets;assets" --collect-all customtkinter main.py
+```
+
+The compiled executable will be generated at `dist/LyraFrame.exe`.
+
+---
+
 ## 📂 Supported File Types
 
 | Direction | Supported Formats |
@@ -99,33 +141,13 @@ Built for larger files. Automatically slices massive archives into a neatly orga
 
 ---
 
-## 🚀 Installation & Quick Start
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/waruna-dilshan/LyraFrame.git
-   cd LyraFrame
-   ```
-
-2. **Install required dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-   *(Or manually: `pip install customtkinter opencv-python numpy imageio-ffmpeg pillow`)*
-
-   > **Note:** `imageio-ffmpeg` automatically bundles a prebuilt FFmpeg binary—no manual FFmpeg installation or PATH configuration is needed.
-
-3. **Launch the application**
-   ```bash
-   python main.py
-   ```
-
----
-
 ## 🗂️ Project Structure
 
 ```text
 LyraFrame/
+├── assets/
+│   ├── logo.png          # App UI & splash logo
+│   └── logo.ico          # Windows taskbar & .exe icon
 ├── main.py               # Application entry point
 ├── ui.py                 # Modern dark UI, splash screen, pill controls & loading overlay
 ├── stego_engine.py       # Mode 1: LSB steganography & FFmpeg audio preservation
@@ -133,7 +155,8 @@ LyraFrame/
 ├── multipart_engine.py   # Mode 3: Multi-part package generator, splitter & restorer
 ├── safe_path.py          # Filename sanitization & non-destructive collision handling
 ├── requirements.txt      # Python dependencies
-└── assets/               # Optional logo.png & logo.ico branding assets
+├── LICENSE               # MIT License
+└── README.md             # Documentation
 ```
 
 ---
@@ -157,10 +180,15 @@ LyraFrame/
 
 ## 👨‍💻 Author & Credits
 
-<div align="center">
-
 **Developed by [Lyra Intelligence](https://github.com/waruna-dilshan)**
 
 *Crafted by Waruna Dilshan — Software Engineering & Cybersecurity Research*
 
-</div>
+* **GitHub:** [@waruna-dilshan](https://github.com/waruna-dilshan)
+* **LinkedIn:** [waruna-dilshan](https://www.linkedin.com/in/waruna-dilshan-3ba510389)
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
