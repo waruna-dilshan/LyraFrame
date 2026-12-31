@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Generated / test videos & archives (don't upload large files!)
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.zip
+*.rar
+*.pdf
+*.tmp
+LyraFrame_MultiPart_*/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
