@@ -1,10 +1,5 @@
 # 🎬 LyraFrame
 
-![License: MIT](https://img.shields.io/badge/License-MIT-8FD8CB.svg)
-![Python](https://img.shields.io/badge/Python-3.9%2B-2F7A72.svg)
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-1A2230.svg)
-![Built By](https://img.shields.io/badge/Lyra%20Intelligence-v1.0.0-8FD8CB.svg)
-
 ### **Next-Gen Video Steganography & Binary Vault Suite**
 
 **Hide private files inside everyday videos. Pack any file into lossless visual noise. Split massive archives into ordered video packages.**
@@ -24,7 +19,9 @@ Whether you want to discreetly slip a PDF inside a normal video clip without los
 ## ✨ Key Features & The 3 Core Modes
 
 ### 1. 🔒 Hide in Video *(LSB Video Steganography)*
+
 Hide any private file inside an ordinary carrier video without changing how it looks or sounds.
+
 * **Imperceptible Embedding:** Uses bitwise Least Significant Bit (LSB) modification across RGB channels (`3 bits per pixel`). A color value shift of `1` (e.g., `154 → 155`) is completely invisible to the human eye.
 * **Original Audio Preserved:** Automatically extracts and remuxes the original video's audio track (`-c:a copy`) via FFmpeg so sound remains 100% untouched.
 * **Mathematically Lossless Output:** Uses lossless RGB/H.264 encoding (`libx264rgb -qp 0`) inside standard `.mp4` containers (or stream-copied `.avi`/`.mkv`) to preserve every hidden bit.
@@ -32,7 +29,9 @@ Hide any private file inside an ordinary carrier video without changing how it l
 * **Best For:** Discreetly hiding PDFs, photos, keys, or small ZIP archives inside normal `.mp4`, `.avi`, `.mkv`, or `.mov` clips.
 
 ### 2. 🎞 File to Video *(Standalone Binary Packer)*
+
 Transform any digital file into a standalone black-and-white binary grid video—and restore it anytime with a single click.
+
 * **9 Intuitive Quality Presets:** Choose from **`480p Low`**, **`480p Medium`**, **`480p Ultra`**, **`720p Medium`**, **`720p Ultra`**, **`1080p Medium`**, **`1080p Mega`**, **`2K Mega`**, and **`4K Ultimate`**.
 * **Live Output Estimator:** Selecting a file instantly populates every preset card with calibrated **estimated output file size (MB)** and **video duration (seconds)** before encoding begins.
 * **Auto Block Detection:** Restoring a file requires zero manual configuration—the decoder automatically reads the embedded header to detect the exact block size (`2x2`, `4x4`, or `8x8`).
@@ -40,7 +39,9 @@ Transform any digital file into a standalone black-and-white binary grid video�
 * **Best For:** Converting standalone documents, images, or medium-sized archives into pure visual data videos.
 
 ### 3. 📦 Split into Parts *(Multi-Part Large File Engine)*
+
 Built for larger files. Automatically slices massive archives into a neatly organized folder of ordered video parts.
+
 * **Smart Package Generator:** Choose a file, select the number of video parts (`2`, `3`, `5`, `10`, or `20 videos`) using rounded pill controls, and compare presets (`480p Ultra`, `720p Ultra`, `1080p Medium`, `1080p Mega`, `2K Mega`) with **estimated size per video**.
 * **Dedicated Output Folders:** Creates a timestamped folder (`LyraFrame_MultiPart_<filename>_<timestamp>/`) containing cleanly numbered parts (`Part_001.mp4`, `Part_002.mp4`, ...).
 * **Natural-Order Auto Reconstruction:** Point **Join parts** to the folder, and LyraFrame automatically sorts parts numerically (`Part_2` before `Part_10`), verifies every header, and rebuilds the exact original file.
@@ -70,10 +71,10 @@ Built for larger files. Automatically slices massive archives into a neatly orga
 
 ## 📥 Download (Windows `.exe`)
 
-No Python setup needed! Download the latest standalone executable from the [Releases](https://github.com/waruna-dilshan/LyraFrame/releases) page:
+No Python installation required! A pre-built standalone Windows executable is available directly on the [**Releases**](https://github.com/waruna-dilshan/LyraFrame/releases) page of this repository.
 
-1. Download **`LyraFrame.exe`** from the latest release.
-2. Ensure **FFmpeg** is installed and added to your system `PATH` (or placed in the same folder as `LyraFrame.exe`).
+1. Visit the [**Releases**](https://github.com/waruna-dilshan/LyraFrame/releases) page and download **`LyraFrame.exe`** from the latest release.
+2. Ensure **FFmpeg** is installed and added to your system `PATH` (or placed in the same directory as `LyraFrame.exe`).
 3. Double-click **`LyraFrame.exe`** to launch.
 
 ---
@@ -81,37 +82,27 @@ No Python setup needed! Download the latest standalone executable from the [Rele
 ## 🚀 Run from Source
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/waruna-dilshan/LyraFrame.git
    cd LyraFrame
    ```
 
 2. **Install required dependencies**
+
    ```bash
    pip install -r requirements.txt
    ```
+
    *(Or manually: `pip install customtkinter opencv-python numpy imageio-ffmpeg pillow`)*
 
    > **Note:** `imageio-ffmpeg` automatically bundles a prebuilt FFmpeg binary—no manual FFmpeg installation or PATH configuration is needed when running from source.
 
 3. **Launch the application**
+
    ```bash
    python main.py
    ```
-
----
-
-## 📦 Build Standalone `.exe` (PyInstaller)
-
-To compile your own Windows executable:
-
-```bash
-pip install pyinstaller
-
-pyinstaller --noconfirm --onefile --windowed --name "LyraFrame" --icon="assets/logo.ico" --add-data "assets;assets" --collect-all customtkinter main.py
-```
-
-The compiled executable will be generated at `dist/LyraFrame.exe`.
 
 ---
 
@@ -128,13 +119,15 @@ The compiled executable will be generated at `dist/LyraFrame.exe`.
 ## 💻 System Requirements
 
 ### Minimum Requirements
+
 * **OS:** Windows 10/11 (64-bit), Ubuntu 20.04+, or macOS 12+
-* **Python:** Version `3.9` or higher
+* **Python:** Version `3.9` or higher *(only when running from source)*
 * **CPU:** Dual-core processor (Intel Core i3 / AMD Ryzen 3 or equivalent)
 * **RAM:** `4 GB` minimum (`8 GB` recommended for 1080p/2K/4K processing)
 * **Storage:** At least **2×** the estimated output video size in free disk space (for atomic temporary files during processing)
 
 ### Recommended Requirements (For Split into Parts & 2K/4K Modes)
+
 * **CPU:** Quad-core or higher (Intel Core i5/i7 or AMD Ryzen 5/7)
 * **RAM:** `16 GB`
 * **Storage:** Fast NVMe SSD for rapid frame writing and FFmpeg muxing
@@ -172,9 +165,9 @@ LyraFrame/
 
 ## 🔮 Roadmap
 
-- [ ] **AES-256-GCM Encryption:** Optional password protection for payloads before embedding or packing.
-- [ ] **Reed-Solomon Error Correction:** Forward error correction to help recover data from minor transmission noise.
-- [ ] **SHA-256 Integrity Verification:** Automatic checksum badges displayed before packing and after restoring.
+* [ ] **AES-256-GCM Encryption:** Optional password protection for payloads before embedding or packing.
+* [ ] **Reed-Solomon Error Correction:** Forward error correction to help recover data from minor transmission noise.
+* [ ] **SHA-256 Integrity Verification:** Automatic checksum badges displayed before packing and after restoring.
 
 ---
 
